@@ -34,6 +34,7 @@
       h1 { margin-top: 0; font-size: 26px; color: #fff; }
       h2 { margin-top: 28px; font-size: 18px; color: #5eead4; }
       p, li { color: #cbd5e1; font-size: 15px; }
+      a { color: var(--accent); }
       code {
         background: #1e293b;
         padding: 2px 6px;
@@ -48,12 +49,12 @@
   <body>
     <main>
       <h1>Privacy Policy — Cask (Unofficial)</h1>
-      <p class="meta">Last updated: December 24, 2026</p>
+      <p class="meta">Last updated: December 25, 2026</p>
 
       <h2>1. 100% Local Conversation Processing</h2>
       <p>
         <strong>Cask (Unofficial)</strong> operates locally inside your browser. Your ChatGPT,
-        Claude, and Perplexity conversations, prompts, answers, citations, project names, and
+        Claude, Google Gemini, and Perplexity conversations, prompts, answers, citations, project names, and
         exported files are <strong>never</strong> sent to any external server, analytics service, or
         third party.
       </p>
@@ -63,31 +64,31 @@
         When you explicitly initiate an export, copy, or context handoff, the extension reads
         conversation data from your already-authenticated browser session on
         <code>perplexity.ai</code>, <code>chatgpt.com</code> / <code>chat.openai.com</code>, or
-        <code>claude.ai</code> strictly to convert it into local Markdown, ZIP, HTML/PDF, or JSON
-        files saved directly to your computer (or copied to your clipboard / opened in local
-        Obsidian at your request).
+        <code>claude.ai</code> — and on <code>gemini.google.com</code> strictly from the currently
+        open tab DOM with no Gemini API network requests — solely to convert it into local
+        Markdown, ZIP, HTML/PDF, or JSON files saved directly to your computer (or copied to your
+        clipboard / opened in local Obsidian at your request).
       </p>
 
-      <h2>3. Zero External Servers (v2.2.1 Free Early Access)</h2>
+      <h2>3. Zero External Servers (v2.3.0 Free Early Access)</h2>
       <p>
-        In v2.2.1, <strong>Cask</strong> operates 100% locally inside your browser with
+        In v2.3.0, <strong>Cask</strong> operates 100% locally inside your browser with
         <strong>no external API calls</strong>, no telemetry, no remote code, and no license server
         requests.
       </p>
 
       <h2>4. Local Storage (IndexedDB)</h2>
       <ul>
-        <li>Your export format preferences (preset, citation style, callouts, LaTeX, custom tags, language).</li>
+        <li>Your export preferences (preset, citation style, callouts, LaTeX, custom tags, language, in-page button visibility).</li>
         <li>A local map of exported thread IDs and timestamps for incremental backups (clearable anytime).</li>
         <li>Temporary partial ZIP recovery files when a bulk export is interrupted (cleared upon completion or download).</li>
-        <li>A short-lived temporary report payload while rendering the local Print/PDF tab (deleted immediately after load) and your report light/dark theme preference in <code>localStorage</code>.</li>
-        <li>Your cached Pro license status for offline access.</li>
+        <li>A short-lived temporary report payload while rendering the local Print/PDF tab (deleted immediately after load, or automatically after 15 minutes if the tab never loaded it) and your report light/dark theme preference in <code>localStorage</code>.</li>
       </ul>
 
       <h2>5. No Affiliation &amp; Contact</h2>
       <p>
         Cask is an independent, unofficial tool and is not affiliated with, endorsed by, or
-        sponsored by OpenAI, Anthropic, PBC, or Perplexity AI, Inc.
+        sponsored by OpenAI, Anthropic, PBC, Perplexity AI, Inc., or Google LLC.
       </p>
       <p>
         Support &amp; privacy inquiries:
@@ -97,12 +98,16 @@
       <hr />
 
       <h1>Политика конфиденциальности — Cask</h1>
-      <p class="meta">Дата обновления: 24 декабря 2026</p>
+      <p class="meta">Дата обновления: 25 декабря 2026</p>
       <p>
         Расширение <strong>Cask (неофициальное)</strong> обрабатывает чаты из Perplexity,
-        ChatGPT и Claude <strong>100% локально</strong> в вашем браузере. Ваши диалоги, запросы,
+        ChatGPT, Claude и Google Gemini <strong>100% локально</strong> в вашем браузере
+        (<code>https://gemini.google.com/*</code> читается только из DOM открытой вкладки, без
+        сетевых запросов к API Gemini). Ваши диалоги, запросы,
         ответы и файлы никогда не отправляются на сторонние серверы и не используются для аналитики.
-        В версии v2.2.1 расширение не выполняет никаких запросов к внешним серверам.
+        В версии v2.3.0 расширение не выполняет никаких запросов к внешним серверам.
+        Временная копия чата для PDF/HTML-отчёта удаляется сразу после загрузки или
+        автоматически через 15 минут.
       </p>
     </main>
   </body>
