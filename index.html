@@ -54,7 +54,7 @@
       <h2>1. 100% Local Conversation Processing</h2>
       <p>
         <strong>Cask (Unofficial)</strong> operates locally inside your browser. Your ChatGPT,
-        Claude, Google Gemini, and Perplexity conversations, prompts, answers, citations, project names, and
+        Claude, Google Gemini, Perplexity, DeepSeek, and Grok conversations, prompts, answers, citations, project names, and
         exported files are <strong>never</strong> sent to any external server, analytics service, or
         third party.
       </p>
@@ -64,28 +64,41 @@
         When you explicitly initiate an export, copy, or context handoff, the extension reads
         conversation data from your already-authenticated browser session on
         <code>perplexity.ai</code>, <code>chatgpt.com</code> / <code>chat.openai.com</code>, or
-        <code>claude.ai</code> — and on <code>gemini.google.com</code> strictly from the currently
-        open tab DOM with no Gemini API network requests — solely to convert it into local
-        Markdown, ZIP, HTML/PDF, or JSON files saved directly to your computer (or copied to your
-        clipboard / opened in local Obsidian at your request).
+        <code>claude.ai</code> — and on <code>gemini.google.com</code>,
+        <code>chat.deepseek.com</code>, and <code>grok.com</code> / <code>www.grok.com</code>
+        strictly from the currently open tab DOM with no platform API network requests — solely to
+        convert it into local Markdown, Word (<code>.docx</code>), ZIP, HTML/PDF, or JSON files saved
+        directly to your computer (or copied to your clipboard / opened in local Obsidian at your request).
       </p>
 
-      <h2>3. Zero External Servers (v2.3.0 Free Early Access)</h2>
+      <h2>3. Zero External Servers (v2.7.0 Free Early Access)</h2>
       <p>
-        In v2.3.0, <strong>Cask</strong> operates 100% locally inside your browser with
-        <strong>no external API calls</strong>, no telemetry, no remote code, and no license server
-        requests.
+        In v2.7.0, <strong>Cask</strong> operates 100% locally inside your browser with
+        <strong>no Cask or backend API calls</strong>, no telemetry, no remote code, and no license
+        server requests. When you explicitly enable the optional
+        <strong>Save images locally to <code>assets/</code></strong> setting, your browser fetches
+        referenced image URLs directly and locally (no proxies; third-party CDN requests omit
+        cookies, and blocked/CORS images keep their original remote link).
       </p>
 
       <h2>4. Local Storage (IndexedDB)</h2>
       <ul>
-        <li>Your export preferences (preset, citation style, callouts, LaTeX, custom tags, language, in-page button visibility).</li>
+        <li>Your export preferences (preset, citation style, callouts, LaTeX, custom tags, language, in-page button visibility, local folder toggle).</li>
+        <li>An optional <code>FileSystemDirectoryHandle</code> (and folder name) stored locally if you connect a local folder or Obsidian Vault via the File System Access API (never sent externally; disconnect anytime in Settings).</li>
         <li>A local map of exported thread IDs and timestamps for incremental backups (clearable anytime).</li>
         <li>Temporary partial ZIP recovery files when a bulk export is interrupted (cleared upon completion or download).</li>
         <li>A short-lived temporary report payload while rendering the local Print/PDF tab (deleted immediately after load, or automatically after 15 minutes if the tab never loaded it) and your report light/dark theme preference in <code>localStorage</code>.</li>
       </ul>
 
-      <h2>5. No Affiliation &amp; Contact</h2>
+      <h2>5. Report Issue Button (<code>mailto:</code>)</h2>
+      <p>
+        The optional <strong>Report issue</strong> link in the popup footer opens your default mail
+        client with a prefilled draft to <code>alekschigin080@gmail.com</code> containing only the
+        Cask version, active platform name, and UI language. No chat content, titles, URLs, or
+        personal data are ever included.
+      </p>
+
+      <h2>6. No Affiliation &amp; Contact</h2>
       <p>
         Cask is an independent, unofficial tool and is not affiliated with, endorsed by, or
         sponsored by OpenAI, Anthropic, PBC, Perplexity AI, Inc., or Google LLC.
@@ -101,11 +114,18 @@
       <p class="meta">Дата обновления: 25 декабря 2026</p>
       <p>
         Расширение <strong>Cask (неофициальное)</strong> обрабатывает чаты из Perplexity,
-        ChatGPT, Claude и Google Gemini <strong>100% локально</strong> в вашем браузере
-        (<code>https://gemini.google.com/*</code> читается только из DOM открытой вкладки, без
-        сетевых запросов к API Gemini). Ваши диалоги, запросы,
+        ChatGPT, Claude, Google Gemini, DeepSeek и Grok <strong>100% локально</strong> в вашем браузере
+        (<code>https://gemini.google.com/*</code>, <code>https://chat.deepseek.com/*</code> и
+        <code>https://grok.com/*</code> / <code>https://www.grok.com/*</code> читаются только из DOM
+        открытой вкладки, без сетевых запросов к их API). Ваши диалоги, запросы,
         ответы и файлы никогда не отправляются на сторонние серверы и не используются для аналитики.
-        В версии v2.3.0 расширение не выполняет никаких запросов к внешним серверам.
+        В версии v2.7.0 расширение не выполняет никаких запросов к серверам Cask или внешним API.
+        При явном включении опции сохранения изображений в <code>assets/</code> браузер загружает
+        картинки напрямую и локально (без прокси-серверов и без передачи cookies сторонним CDN).
+        При подключении локальной папки / Obsidian Vault в IndexedDB сохраняется только локальный
+        <code>FileSystemDirectoryHandle</code> и имя папки (отключается в настройках в 1 клик).
+        Кнопка «Сообщить о проблеме» открывает <code>mailto:</code> с версией, платформой и языком
+        интерфейса — без текста, заголовков и URL чатов.
         Временная копия чата для PDF/HTML-отчёта удаляется сразу после загрузки или
         автоматически через 15 минут.
       </p>
